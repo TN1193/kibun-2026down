@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>キブントリップ | いつもの日常に、ちょっとした旅のきっかけを。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <header class="site-header is-overlay">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="icons/logo.svg" alt="">
+        <span>キブントリップ</span>
+      </a>
+      <nav class="site-nav" aria-label="ページ案内">
+        <a href="index.html" aria-current="page">ホーム</a>
+        <a href="map.html">地図</a>
+        <a href="card.html">カード</a>
+        <a href="about.html">このサイトについて</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+        <img src="icons/burger.svg" alt="">
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="モバイルメニュー">
+    <a href="index.html" aria-current="page">ホーム</a>
+    <a href="map.html">地図</a>
+    <a href="card.html">カード</a>
+    <a href="about.html">このサイトについて</a>
+  </nav>
+
+  <main class="site-main" style="flex:1 0 auto;display:flex;flex-direction:column;">
+    <section class="cover-hero" aria-label="メインビジュアル">
+      <div class="cover-media" id="cover-media">
+        <img class="is-active" src="images/kayoicho.jpg" data-spot="kayoicho" alt="駕与丁公園の風車">
+        <img src="images/dazaifu.jpg" data-spot="dazaifu" alt="太宰府天満宮の楼門">
+      </div>
+
+      <div class="cover-copy">
+        <h1>気分が変わる、<br>すぐそばの旅。</h1>
+        <p class="lead">気分と時間に合わせて、<br>福岡で、小さな旅を見つけよう。</p>
+      </div>
+
+      <div class="cover-meta">
+        <span class="cover-caption">
+          <img src="icons/pin.svg" alt="">
+          <span id="cover-place">粕屋町 ｜ 駕与丁公園</span>
+        </span>
+        <div class="cover-pager" id="cover-pager">
+          <button type="button" id="cover-prev" aria-label="前の写真"><img src="icons/prev.svg" alt=""></button>
+          <span class="is-cur" id="cover-idx">01</span>
+          <span class="pager-line" aria-hidden="true"></span>
+          <span id="cover-total">02</span>
+          <button type="button" id="cover-next" aria-label="次の写真"><img src="icons/next.svg" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cover-doors" aria-label="探し方を選ぶ">
+      <a class="door" href="card.html">
+        <div class="door-left">
+          <img class="door-icon" src="icons/cards.svg" alt="">
+          <div class="door-text">
+            <strong>カードで探す</strong>
+            <span>条件に合う場所を、一枚のカードから。</span>
+          </div>
+        </div>
+        <img class="door-arrow" src="icons/right.svg" alt="">
+      </a>
+      <a class="door" href="map.html">
+        <div class="door-left">
+          <img class="door-icon" src="icons/mapicon.svg" alt="">
+          <div class="door-text">
+            <strong>地図で探す</strong>
+            <span>気になるエリアを、自由に歩こう。</span>
+          </div>
+        </div>
+        <img class="door-arrow" src="icons/right.svg" alt="">
+      </a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("nav-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      if (btn && drawer) {
+        btn.addEventListener("click", () => {
+          const open = drawer.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+      const slides = [
+        { spot: "kayoicho", label: "粕屋町 ｜ 駕与丁公園" },
+        { spot: "dazaifu", label: "太宰府市 ｜ 太宰府天満宮" }
+      ];
+      const imgs = [...document.querySelectorAll("#cover-media img")];
+      const placeEl = document.getElementById("cover-place");
+      const idxEl = document.getElementById("cover-idx");
+      const totalEl = document.getElementById("cover-total");
+      const pager = document.getElementById("cover-pager");
+      if (imgs.length <= 1 && pager) pager.hidden = true;
+      if (totalEl) totalEl.textContent = String(imgs.length).padStart(2, "0");
+      let cur = 0;
+      function showSlide(n) {
+        cur = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, i) => im.classList.toggle("is-active", i === cur));
+        if (placeEl) placeEl.textContent = slides[cur].label;
+        if (idxEl) idxEl.textContent = String(cur + 1).padStart(2, "0");
+      }
+      document.getElementById("cover-prev")?.addEventListener("click", () => showSlide(cur - 1));
+      document.getElementById("cover-next")?.addEventListener("click", () => showSlide(cur + 1));
+    })();
+  </script>
+</body>
+</html>

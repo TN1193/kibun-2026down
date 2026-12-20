@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>このサイトについて | キブントリップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-hero {
+      display: block;
+    }
+    .about-hero-text {
+      max-width: 720px;
+    }
+    @media (max-width: 760px) {
+      .about-main { padding: 32px var(--gutter) 64px; }
+      .about-hero-text { padding: 0; }
+      .about-details-grid { padding: 36px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="icons/logo.svg" alt="">
+        <span>キブントリップ</span>
+      </a>
+      <nav class="site-nav" aria-label="ページ案内">
+        <a href="index.html">ホーム</a>
+        <a href="map.html">地図</a>
+        <a href="card.html">カード</a>
+        <a href="about.html" aria-current="page">このサイトについて</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+        <img src="icons/burger.svg" alt="">
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="モバイルメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="map.html">地図</a>
+    <a href="card.html">カード</a>
+    <a href="about.html" aria-current="page">このサイトについて</a>
+  </nav>
+
+  <main class="site-main about-main">
+    <section class="about-hero">
+      <div class="about-hero-text">
+        <p class="about-kicker">キブントリップについて</p>
+        <h1>行き先よりも、<br>今の気分から。</h1>
+        <div class="about-lead-group">
+          <p>授業の合間に、ひと息つきたい。<br>帰り道に、ちょっとだけ遠回りしたい。</p>
+          <p>そんなとき、今の気分と空いた時間から、<br>福岡で気軽に立ち寄れる場所を探せます。</p>
+          <p>地図を眺めたり、カードを一枚引いてみたり。<br>見慣れた街にも、まだ知らない景色があります。</p>
+        </div>
+        <div class="about-cta-wrap">
+          <a class="line-link" href="card.html">
+            <span>カードを引いてみる</span>
+            <img src="icons/right.svg" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-details-grid" aria-label="研究背景と使い方">
+      <div class="about-block">
+        <h2>背景と目的</h2>
+        <p>前期では、今の気分や時間、場所や予算に合わせて「何をするか」を提案するWebサイトを制作しました。後期では、そのテーマを実際の場所に広げ、「どこで、何をするか」を考える形に発展させています。</p>
+        <p>普段の生活では、近くに気分転換できる場所があっても、知らなかったり、行くきっかけがなかったりすることがあります。条件に応じた場所の提案と地図・カードを組み合わせ、身近な場所を楽しく発見できるWebサイトを目指しました。</p>
+      </div>
+
+      <div class="about-block">
+        <h2>コンセプト</h2>
+        <p class="concept-quote">いつもの日常に、ちょっとした旅のきっかけを。</p>
+        <p>普段の生活の中で、いつもと少し違う場所へ出かけるきっかけを作る。地図で自分から場所を探す方法と、カードで偶然に場所と出会う方法を組み合わせ、気軽に気分転換できる体験を設計しています。</p>
+        <div class="axis-tags">
+          <span>条件に合わせる</span>
+          <span>偶然に出会う</span>
+          <span>身近な場所を探す</span>
+          <span>気分を変える</span>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2>使い方</h2>
+        <ol>
+          <li>「地図」では、身近な場所と小さなミッションを見ながら自分で行き先を探せます。</li>
+          <li>「カード」では、今の気分や徒歩時間などの条件（任意）に合わせてパックを開け、行き先を一つ見つけられます。</li>
+          <li>エリアごとにカードを集めると地図に色がつき、全36か所のカードがそろうと地図全体が点灯します。</li>
+          <li>気になる場所は、地図と九産大からのルートで確認できます。</li>
+        </ol>
+      </div>
+
+      <div class="about-block">
+        <h2>対象エリアについて</h2>
+        <p>九州産業大学周辺の福岡市東区・粕屋町（近郊）を中心に、少し足を延ばせる太宰府市・糸島市までを収録しています。カードや収集はきっかけづくりであり、身近な場所との出会いを大切にしています。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>キブントリップ</span>
+    <span>九州産業大学周辺から、少しずつ。</span>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("nav-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      if (btn && drawer) {
+        btn.addEventListener("click", () => {
+          const open = drawer.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
