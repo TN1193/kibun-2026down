@@ -175,12 +175,7 @@ function showSpot(spot) {
   $("spot-map").href = "map.html?spot=" + encodeURIComponent(spot.id);
 
   showPhoto(false);
-  photo.alt = spot.imageAlt || (spot.name + "の写真");
-  const creditEl = $("photo-credit");
-  if (creditEl) {
-    creditEl.href = "about.html#credits";
-    creditEl.textContent = spot.credit ? ("写真：" + spot.credit) : "エリア概略図（出典・方針）";
-  }
+  photo.alt = spot.name + "の写真";
   if (spot.photo) {
     photo.src = spot.photo;
     if (photo.complete && photo.naturalWidth > 0) showPhoto(true);

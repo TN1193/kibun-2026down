@@ -113,12 +113,7 @@ function initMap() {
 
       showSpotPhoto(false);
       if (photoImg) {
-        photoImg.alt = spot.imageAlt || (spot.name + "の写真");
-        const creditEl = document.getElementById("photo-credit");
-        if (creditEl) {
-          creditEl.href = "about.html#credits";
-          creditEl.textContent = spot.credit ? ("写真：" + spot.credit) : "エリア概略図（出典・方針）";
-        }
+        photoImg.alt = spot.name + "の写真";
         if (spot.photo) {
           photoImg.src = spot.photo;
           if (photoImg.complete && photoImg.naturalWidth > 0) showSpotPhoto(true);
