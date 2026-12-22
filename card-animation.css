@@ -1,3 +1,4 @@
+
 /* CARDページ専用 */
 
 .card-page { max-width: 900px; }
@@ -1670,6 +1671,7 @@
   object-fit: contain;
   background: #142130;
 }
+
 #revealCard .place-photo .place-icon {
   font-size: 52px;
 }
@@ -2131,4 +2133,16 @@
 
 #pack #ribbon-light {
   stroke: rgb(244 243 238 / 82%);
+}
+
+#revealCard .card-photo-credit {
+  display: inline-block;
+  margin: 2px 0 10px;
+  font-size: 11px;
+  color: #5b6a7a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#revealCard .card-photo-credit:hover {
+  color: #1f2e3d;
 }
